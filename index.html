@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Clima Mundial</title>
+    <link rel="stylesheet" href="style.css">
+     <script src="script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather App</h1>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Ingresa el nombre de una ciudad (ej: Bogotá, Madrid, Tokyo)">
+                <button class="btn-search" onclick="searchWeather()">Buscar</button>
+            </div>
+            <button class="btn-report" onclick="generateReport()">📊 Generar Reporte de Consultas</button>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="loading" id="loading">⏳ Cargando datos del clima...</div>
+
+        <div class="weather-card" id="weatherCard">
+            <div class="weather-main">
+                <div class="weather-info">
+                    <div class="city-name" id="cityName"></div>
+                    <div class="weather-description" id="weatherDescription"></div>
+                </div>
+                <div class="weather-icon-temp">
+                    <img class="weather-icon" id="weatherIcon" src="" alt="Weather icon">
+                    <div class="temperature" id="temperature"></div>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-icon">🌡️</div>
+                    <div class="detail-label">Sensación Térmica</div>
+                    <div class="detail-value" id="feelsLike"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">💧</div>
+                    <div class="detail-label">Humedad</div>
+                    <div class="detail-value" id="humidity"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-label">Velocidad del Viento</div>
+                    <div class="detail-value" id="windSpeed"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🌅</div>
+                    <div class="detail-label">Presión</div>
+                    <div class="detail-value" id="pressure"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">👁️</div>
+                    <div class="detail-label">Visibilidad</div>
+                    <div class="detail-value" id="visibility"></div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">☁️</div>
+                    <div class="detail-label">Nubosidad</div>
+                    <div class="detail-value" id="clouds"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section" id="historySection" style="display: none;">
+            <div class="history-title">📍 Ubicaciones Consultadas</div>
+            <div class="history-list" id="historyList"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <span>📊</span>
+                    <span>Reporte de Consultas</span>
+                </h2>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="reportContent"></div>
+        </div>
+    </div>
+
+   
+</body>
+</html>
